@@ -1,0 +1,35 @@
+{
+  "name": "ai-calling",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w voice",
+    "build": "npm run db:generate",
+    "start": "npm run start -w voice",
+    "start:voice": "npm run start -w voice",
+    "validate:env": "tsx scripts/validate-env.ts",
+    "typecheck": "tsc --noEmit -p apps/voice/tsconfig.json",
+    "db:up": "node scripts/mysql-local.mjs",
+    "db:up:pg": "node scripts/pg-local.mjs",
+    "db:generate": "prisma generate --schema packages/db/prisma/schema.prisma",
+    "db:push": "prisma db push --schema packages/db/prisma/schema.prisma",
+    "db:seed": "tsx packages/db/prisma/seed.ts",
+    "check": "tsx scripts/check-flow.ts",
+    "test": "tsx --test tests/security.test.ts tests/conversation.test.ts tests/turn-taking.test.ts tests/kit.test.ts tests/whatsapp-ai.test.ts tests/speech-direction.test.ts",
+    "postinstall": "prisma generate --schema packages/db/prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.3",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "embedded-postgres": "^18.1.0-beta.16",
+    "prisma": "^6.16.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

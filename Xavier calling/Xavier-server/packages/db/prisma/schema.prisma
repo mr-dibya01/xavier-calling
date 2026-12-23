@@ -1,0 +1,391 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  COUNSELLOR
+}
+
+enum Language {
+  OR
+  HI
+  EN
+  AUTO
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  INTERESTED
+  NOT_INTERESTED
+  FOLLOW_UP
+  TRANSFERRED
+  ENROLLED
+  CLOSED
+}
+
+enum LeadScore {
+  UNQUALIFIED
+  HOT
+  WARM
+  COLD
+}
+
+enum CallDirection {
+  INBOUND
+  OUTBOUND
+  BROWSER
+}
+
+enum CallStatus {
+  QUEUED
+  RINGING
+  IN_PROGRESS
+  COMPLETED
+  NO_ANSWER
+  BUSY
+  FAILED
+}
+
+enum CallOutcome {
+  INTERESTED
+  NOT_INTERESTED
+  CALLBACK
+  TRANSFERRED
+  NO_ANSWER
+  WRONG_NUMBER
+  INCOMPLETE
+  ENROLLED
+}
+
+enum FollowUpStatus {
+  PENDING
+  DONE
+  RESCHEDULED
+  CANCELLED
+  OVERDUE
+}
+
+enum CampaignStatus {
+  DRAFT
+  RUNNING
+  PAUSED
+  COMPLETED
+}
+
+enum CampaignAudience {
+  NEW
+  INTERESTED
+  BOTH
+}
+
+enum DialJobKind {
+  CAMPAIGN
+  FOLLOW_UP
+  MANUAL
+}
+
+enum DialJobStatus {
+  PENDING
+  DIALING
+  DONE
+  FAILED
+  CANCELLED
+}
+
+enum Speaker {
+  STUDENT
+  AGENT
+  SYSTEM
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  name         String
+  passwordHash String
+  role         Role
+  counsellorId String?     @unique
+  counsellor   Counsellor? @relation(fields: [counsellorId], references: [id])
+  approved     Boolean     @default(true)
+  permissions  Json?
+  apiToken     String?     @unique @db.VarChar(64)
+  notes        Note[]
+  createdAt    DateTime    @default(now())
+}
+
+model Counsellor {
+  id        String     @id @default(cuid())
+  name      String
+  phone     String
+  available Boolean    @default(true)
+  user      User?
+  leads     Lead[]
+  followUps FollowUp[]
+  calls     Call[]
+  createdAt DateTime   @default(now())
+}
+
+model Lead {
+  id             String            @id @default(cuid())
+  name           String
+  phone          String            @unique
+  email          String?
+  city           String?
+  stream         String?
+  percentage     Float?
+  appearing      Boolean           @default(false)
+  courseInterest String?
+  studyLevel     String?
+  interested     Boolean?
+  entranceExam   String?
+  intakeYear     String?
+  parentPhone    String?
+  bestTime       String?
+  language       Language          @default(AUTO)
+  source         String            @default("manual")
+  consent        Boolean           @default(false)
+  callbackOk     Boolean           @default(false)
+  parentDecision String?
+  budgetComfort  String?
+  referralCode   String?           @unique
+  referredByCode String?
+  isTest         Boolean           @default(false)
+  status         LeadStatus        @default(NEW)
+  score          LeadScore         @default(UNQUALIFIED)
+  ownerId        String?
+  owner          Counsellor?       @relation(fields: [ownerId], references: [id])
+  calls          Call[]
+  followUps      FollowUp[]
+  notes          Note[]
+  jobs           DialJob[]
+  visits         CampusVisit[]
+  messages       WhatsAppMessage[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([status, score])
+  @@index([ownerId])
+}
+
+model Call {
+  id                String           @id @default(cuid())
+  leadId            String?
+  lead              Lead?            @relation(fields: [leadId], references: [id])
+  dialJobId         String?
+  dialJob           DialJob?         @relation(fields: [dialJobId], references: [id])
+  direction         CallDirection
+  status            CallStatus       @default(QUEUED)
+  outcome           CallOutcome?
+  language          Language         @default(AUTO)
+  startedAt         DateTime         @default(now())
+  answeredAt        DateTime?
+  endedAt           DateTime?
+  durationSec       Int?
+  recordingUrl      String?          @db.Text
+  exotelSid         String?
+  webhookToken      String?
+  lastStatusKey     String?
+  fromNumber        String?
+  toNumber          String?
+  attemptNumber     Int              @default(1)
+  transferRequested Boolean          @default(false)
+  counsellorId      String?
+  counsellor        Counsellor?      @relation(fields: [counsellorId], references: [id])
+  summary           String?          @db.Text
+  turns             TranscriptTurn[]
+  createdAt         DateTime         @default(now())
+
+  @@index([leadId])
+  @@index([status])
+  @@index([startedAt])
+  @@index([exotelSid])
+}
+
+model TranscriptTurn {
+  id        String   @id @default(cuid())
+  callId    String
+  call      Call     @relation(fields: [callId], references: [id], onDelete: Cascade)
+  speaker   Speaker
+  text      String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([callId])
+}
+
+model CampusVisit {
+  id               String    @id @default(cuid())
+  leadId           String
+  lead             Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  scheduledAt      DateTime?
+  status           String    @default("REQUESTED")
+  dayReminderSent  Boolean   @default(false)
+  hourReminderSent Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+
+  @@index([status, scheduledAt])
+}
+
+model WhatsAppMessage {
+  id         String    @id @default(cuid())
+  leadId     String?
+  lead       Lead?     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  followUpId String?
+  toPhone    String?
+  template   String
+  body       String    @db.Text
+  status     String    @default("QUEUED")
+  lastError  String?   @db.Text
+  sendAt     DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+
+  @@index([status, sendAt])
+  @@index([followUpId, template, status], map: "WhatsAppMessage_followUp_idx")
+}
+
+model FollowUp {
+  id                  String         @id @default(cuid())
+  leadId              String
+  lead                Lead           @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  dueAt               DateTime
+  reason              String         @db.VarChar(255)
+  note                String?        @db.Text
+  previousContext     String?        @db.Text
+  resolutionNote      String?        @db.Text
+  status              FollowUpStatus @default(PENDING)
+  autoCall            Boolean        @default(true)
+  counsellorId        String?
+  counsellor          Counsellor?    @relation(fields: [counsellorId], references: [id])
+  parentFollowUpId    String?
+  rootFollowUpId      String?
+  rescheduledToId     String?
+  completedAt         DateTime?
+  rescheduledAt       DateTime?
+  cancelledAt         DateTime?
+  overdueAt           DateTime?
+  overdueNotifiedAt   DateTime?
+  staffReminderSentAt DateTime?
+  createdById         String?
+  updatedById         String?
+  updatedAt           DateTime?
+  dispatchKey         String?        @db.VarChar(36)
+  scheduledPhone      String?        @db.VarChar(20)
+  voiceState          String?        @db.VarChar(24)
+  reminderState       String?        @db.VarChar(24)
+  remindAt            DateTime?
+  providerCallId      String?
+
+  @@index([reminderState, remindAt], map: "FollowUp_reminder_idx")
+  @@index([voiceState, dueAt], map: "FollowUp_voice_idx")
+  jobs         DialJob[]
+  createdAt    DateTime       @default(now())
+
+  @@index([status, dueAt])
+  @@index([leadId, dueAt], map: "FollowUp_lead_due_idx")
+  @@index([counsellorId, status, dueAt], map: "FollowUp_counsellor_status_due_idx")
+  @@index([parentFollowUpId], map: "FollowUp_parent_idx")
+  @@index([rootFollowUpId], map: "FollowUp_root_idx")
+  @@index([status, overdueNotifiedAt, dueAt], map: "FollowUp_overdue_idx")
+}
+
+model Campaign {
+  id          String           @id @default(cuid())
+  name        String
+  status      CampaignStatus   @default(DRAFT)
+  audience    CampaignAudience @default(BOTH)
+  concurrency Int              @default(2)
+  jobs        DialJob[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model DialJob {
+  id            String        @id @default(cuid())
+  leadId        String
+  lead          Lead          @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  campaignId    String?
+  campaign      Campaign?     @relation(fields: [campaignId], references: [id])
+  followUpId    String?
+  followUp      FollowUp?     @relation(fields: [followUpId], references: [id])
+  kind          DialJobKind
+  status        DialJobStatus @default(PENDING)
+  attempts      Int           @default(0)
+  claimedAt     DateTime?
+  nextAttemptAt DateTime      @default(now())
+  lastError     String?       @db.Text
+  calls         Call[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, nextAttemptAt])
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  eligibility String   @db.Text
+  fees        String   @db.Text
+  duration    String
+  seats       String?
+  intake      String
+  description String   @db.Text
+  updatedAt   DateTime @updatedAt
+}
+
+model KnowledgeArticle {
+  id        String   @id @default(cuid())
+  title     String   @unique
+  category  String
+  body      String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  authorId  String?
+  author    User?    @relation(fields: [authorId], references: [id])
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String @db.Text
+}
+
+model LoginThrottle {
+  key         String    @id
+  failures    Int       @default(0)
+  windowStart DateTime
+  lockedUntil DateTime?
+}
+
+// Created by the Desk migration. Keep this table in the shared MySQL schema.
+model MovoiceCall {
+  movoice_call_id  String    @id @db.VarChar(191)
+  lead_id          String?   @db.VarChar(191)
+  customer_phone   String?   @db.VarChar(20)
+  agent_id         String?   @db.VarChar(191)
+  agent_name       String?   @db.VarChar(255)
+  direction        String?   @db.VarChar(16)
+  status           String    @db.VarChar(24)
+  duration_seconds Int?      @db.UnsignedInt
+  summary          String?   @db.Text
+  transcript       Json?
+  started_at       DateTime? @db.DateTime(3)
+  ended_at         DateTime? @db.DateTime(3)
+  created_at       DateTime? @db.Timestamp(0)
+  updated_at       DateTime? @db.Timestamp(0)
+
+  @@index([lead_id], map: "movoice_calls_lead_id_index")
+  @@map("movoice_calls")
+}
+

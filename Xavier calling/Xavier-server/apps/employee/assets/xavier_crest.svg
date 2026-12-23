@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="xg" x1="18" y1="6" x2="82" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8E7A2"/>
+      <stop offset=".48" stop-color="#E0B44A"/>
+      <stop offset="1" stop-color="#A67C12"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#xg)" d="M50 6 79 18.5v34.2C79 74 50 94 50 94S21 74 21 52.7V18.5L50 6Z"/>
+  <path fill="#1B4F9C" d="M50 12.5 73 23v31.2C73 71 50 87.5 50 87.5S27 71 27 54.2V23L50 12.5Z"/>
+  <g fill="url(#xg)">
+    <g transform="translate(37 36.3) scale(.583)">
+      <path d="M0-15.2c.7 4.2 1.6 6.8 1.6 9.4 3.2-2.8 7.6-2.6 8.6.8 1 3-1.6 5.6-4.8 6 2 1.6 3 4.2 2.4 6.6-.8 3-4.2 3.8-6.6 2.2.4 2.8-.2 5.6-1.2 8-1.6-2.4-2.2-5.2-1.8-8-2.4 1.6-5.8.8-6.6-2.2-.6-2.4.4-5 2.4-6.6-3.2-.4-5.8-3-4.8-6 1-3.4 5.4-3.6 8.6-.8 0-2.6.9-5.2 1.6-9.4z"/>
+      <rect x="-2.3" y="15.2" width="4.6" height="3.2"/>
+      <rect x="-4.6" y="18" width="9.2" height="2" rx=".4"/>
+    </g>
+    <g transform="translate(50 33.3) scale(.583)">
+      <path d="M0-15.2c.7 4.2 1.6 6.8 1.6 9.4 3.2-2.8 7.6-2.6 8.6.8 1 3-1.6 5.6-4.8 6 2 1.6 3 4.2 2.4 6.6-.8 3-4.2 3.8-6.6 2.2.4 2.8-.2 5.6-1.2 8-1.6-2.4-2.2-5.2-1.8-8-2.4 1.6-5.8.8-6.6-2.2-.6-2.4.4-5 2.4-6.6-3.2-.4-5.8-3-4.8-6 1-3.4 5.4-3.6 8.6-.8 0-2.6.9-5.2 1.6-9.4z"/>
+      <rect x="-2.3" y="15.2" width="4.6" height="3.2"/>
+      <rect x="-4.6" y="18" width="9.2" height="2" rx=".4"/>
+    </g>
+    <g transform="translate(63 36.3) scale(.583)">
+      <path d="M0-15.2c.7 4.2 1.6 6.8 1.6 9.4 3.2-2.8 7.6-2.6 8.6.8 1 3-1.6 5.6-4.8 6 2 1.6 3 4.2 2.4 6.6-.8 3-4.2 3.8-6.6 2.2.4 2.8-.2 5.6-1.2 8-1.6-2.4-2.2-5.2-1.8-8-2.4 1.6-5.8.8-6.6-2.2-.6-2.4.4-5 2.4-6.6-3.2-.4-5.8-3-4.8-6 1-3.4 5.4-3.6 8.6-.8 0-2.6.9-5.2 1.6-9.4z"/>
+      <rect x="-2.3" y="15.2" width="4.6" height="3.2"/>
+      <rect x="-4.6" y="18" width="9.2" height="2" rx=".4"/>
+    </g>
+    <ellipse cx="50" cy="58" rx="13" ry="9"/>
+    <ellipse cx="40.5" cy="60" rx="7" ry="6.2"/>
+    <ellipse cx="59.5" cy="60" rx="7" ry="6.2"/>
+    <rect x="36" y="64" width="28" height="7.5" rx="1.4"/>
+  </g>
+  <path d="M40 66.2v3.4M45 66.2v3.4M50 66.2v3.4M55 66.2v3.4M60 66.2v3.4" stroke="#7A5410" stroke-width=".8" stroke-linecap="round" opacity=".45"/>
+  <g fill="url(#xg)" stroke="#7A5410" stroke-width=".6" stroke-linecap="round">
+    <g transform="translate(16 80) rotate(-18) scale(.72)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(12 64) rotate(-42) scale(.72)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(12 48) rotate(-68) scale(.7)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(18 34) rotate(-92) scale(.66)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(28 22) rotate(-118) scale(.6)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(84 80) rotate(18) scale(-.72 .72)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(88 64) rotate(42) scale(-.72 .72)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(88 48) rotate(68) scale(-.7 .7)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(82 34) rotate(92) scale(-.66 .66)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+    <g transform="translate(72 22) rotate(118) scale(-.6 .6)">
+      <path stroke="none" d="M0-13c4 4 6.2 8.2 6.2 13.2 0 2.2-2.2 3.4-4.4 2.2C.6-2.2.2-8 0-13z"/>
+      <path stroke="none" d="M0-13c-4 4-6.2 8.2-6.2 13.2 0 2.2 2.2 3.4 4.4 2.2C-.6-2.2-.2-8 0-13z"/>
+      <path d="M0-9v15" fill="none" opacity=".4"/>
+    </g>
+  </g>
+</svg>

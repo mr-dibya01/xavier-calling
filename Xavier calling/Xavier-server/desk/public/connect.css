@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--navy:#162a40;--teal:#006e65;--muted:#586c80;--line:#dbe4eb;--mint:#e2f7f2}
+body{margin:0;background:#f1f5f8;color:var(--navy);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+a,summary{color:var(--teal);text-decoration:none;font-weight:600;cursor:pointer}
+a:hover{text-decoration:underline}
+button,.button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #cedbe4;border-radius:10px;padding:10px 13px;min-height:43px;min-width:0}
+button,.button,.brand,nav a,.profile summary{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:600}
+button:hover,.button:hover{filter:brightness(.95);text-decoration:none}
+:focus-visible{outline:3px solid #3394e3;outline-offset:2px}
+.primary{background:var(--teal);border-color:var(--teal);color:white}
+.wa{background:#ecfbef;color:#116737;border-color:#c6ead3}
+header,.line,.overview,.student,.metadata,.actions,.find,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:14px max(4%,calc((100% - 1330px)/2));background:var(--navy);color:white;gap:26px}
+.brand{font-size:20px;color:white;letter-spacing:-.65px;gap:5px}.brand img{margin-right:5px}.brand b{color:#73ead4}
+.grow{flex:1;min-width:0}
+small,.metadata,.date{display:block;font-size:13px;color:var(--muted);font-weight:450}
+.date,.profile small{color:#c6d7e3}
+.profile{position:relative}.profile summary{color:white}.profile summary::-webkit-details-marker{display:none}
+.profile div{position:absolute;top:115%;right:0;background:white;box-shadow:0 8px 25px #142b4930;padding:16px;min-width:155px;border-radius:12px;color:var(--navy);z-index:2}
+.profile button{width:100%;margin-top:12px}
+main{width:min(92%,1330px);margin:28px auto 65px}
+h1,h2{margin:0;line-height:1.24;letter-spacing:-.035em}h1{font-size:32px}h2{font-size:19px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--teal);margin-bottom:4px}
+nav{overflow:auto;justify-content:start;gap:8px;margin:21px 0;scrollbar-width:thin;padding:3px}
+nav a{flex:1 0 auto;padding:12px;color:#445a71;background:white;border-radius:12px;border:1px solid var(--line);font-size:13px}
+nav b,em{padding:2px 8px;border-radius:7px;background:#eff4f7;font-style:normal}
+nav a[aria-current]{background:var(--navy);color:white;border-color:var(--navy)}
+nav a[aria-current] b{background:#64e6cd;color:var(--navy)}
+svg{width:18px;height:18px;flex:none}
+.workspace{display:grid;grid-template-columns:minmax(310px,34%) minmax(0,1fr);align-items:start;gap:20px}
+aside,article{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 5px 14px #16344805;overflow:hidden;overflow-wrap:anywhere}
+aside{max-height:calc(100dvh - 48px);overflow:auto;position:sticky;top:20px}
+.pad,.student,footer{padding:19px 22px}
+.pad{position:sticky;top:0;background:white}
+.find{margin-top:16px;gap:6px}.find input{background:#f6f9fb;flex:1}
+.student{border-top:1px solid var(--line);color:inherit;align-items:start}
+.student:hover,.selected{background:#f0faf9;text-decoration:none}
+.selected{box-shadow:inset 4px 0 var(--teal)}
+i{flex:none;width:38px;height:38px;display:grid;place-items:center;background:#e7edf8;color:#365280;border-radius:14px;font:700 17px system-ui}
+.selected i,.identity i,.profile i{background:#c7f2e8;color:#125d58}
+.hot,.late{color:#a44119}em{background:#ffeddf;font-size:12px}
+strong{font-size:15px}.metadata{font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.identity{padding:26px 28px;background:linear-gradient(113deg,#edfaf8,white 75%);border-bottom:1px solid var(--line)}
+.identity h2{font-size:25px}.identity i{width:54px;height:54px;font-size:23px;border-radius:18px}
+.facts{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:16px;font-weight:600;margin:22px 0}
+.facts small{margin-bottom:3px}
+.actions>*{flex:1}.actions button{width:100%}
+.task{padding:15px 28px;background:#fff9ea;border-bottom:1px solid #f4e6c3}
+.task summary{font-size:13px;margin-top:6px}
+.panels>details{border-bottom:1px solid var(--line);padding:0 28px}
+.panels summary{padding:17px 0;font-size:16px;color:var(--navy);display:flex;align-items:center;justify-content:space-between}
+.panels summary:after{content:'+';font-size:20px;color:var(--teal)}.panels details[open] summary:after{content:'−'}
+.panels form{display:grid;gap:14px;margin-bottom:21px;justify-items:start}
+label{font-size:13px;font-weight:600;width:100%}
+input,textarea,select{width:100%;font-weight:400;font-size:14px;resize:vertical}
+label input,textarea,select{display:block;margin-top:5px}
+.panels .line,audio{width:100%}
+.panels p{border-top:1px solid var(--line);padding-top:12px;white-space:pre-line}
+.panels p a{display:block}
+[role=status],[role=alert]{padding:12px;background:var(--mint);border-radius:10px}
+[role=alert]{background:#ffe8e5;color:#912c23}
+.back{display:none}.empty{text-align:center;padding:64px 20px;color:var(--muted)}
+@media(max-width:1000px){main{width:96%}.workspace{gap:12px}.actions{flex-wrap:wrap;gap:6px}.actions>*{white-space:nowrap}.facts{grid-template-columns:1fr 1fr}.identity,.task,.student,.pad{padding:16px}.panels>details{padding:0 16px}}
+@media(max-width:760px){
+main{width:94%;margin-top:18px}.workspace{display:block}.date,.profile summary span,article,.focused aside,.focused nav,.focused .overview{display:none}
+.focused article,.back{display:block}.back{padding:12px 16px}aside{max-height:none;position:static}
+header{gap:8px;padding:11px 4%}.brand{font-size:18px}h1{font-size:25px}.kicker{font-size:9px}
+nav{margin:12px 0}.identity .line{flex-wrap:wrap}.identity h2{font-size:21px}.identity i{width:42px;height:42px}
+.identity a,.overview a{font-size:13px}.identity .grow{min-width:135px}.facts{margin:16px 0}
+input,select,textarea{font-size:16px}.actions>*{padding-inline:8px}.actions form{padding:0}
+}
+.advance{display:block;padding:11px 24px;text-align:right;border-bottom:1px solid var(--line)}
+.task .line>form,.task button{flex:none;white-space:nowrap}.task .line>div{min-width:0}.task details .line{flex-wrap:wrap}.task input{flex:1 1 180px}

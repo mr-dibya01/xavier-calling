@@ -1,0 +1,22 @@
+Xavier database dump — 29 Oct 2026
+
+File: aicalling-2026-10-29.sql
+Engine: MySQL 8
+Database name: aicalling
+Tables: call, campaign, campusvisit, counsellor, course, dialjob, followup,
+        knowledgearticle, lead, loginthrottle, note, setting, transcriptturn,
+        user, whatsappmessage
+
+Create DB (if needed):
+
+  CREATE DATABASE aicalling CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CREATE USER 'aicalling'@'%' IDENTIFIED BY 'choose-a-strong-password';
+  GRANT ALL PRIVILEGES ON aicalling.* TO 'aicalling'@'%';
+  FLUSH PRIVILEGES;
+
+Import:
+
+  mysql -h 127.0.0.1 -P 3307 -u aicalling -p aicalling < aicalling-2026-10-29.sql
+
+Do not run npm run db:push or npm run db:seed after this import.
+Laravel session/cache/jobs tables are not in this dump — use SESSION_DRIVER=file on desk.

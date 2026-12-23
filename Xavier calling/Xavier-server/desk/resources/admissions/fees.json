@@ -1,0 +1,41 @@
+{
+  "admission": 34000,
+  "programmes": [
+    {
+      "code": "BHM",
+      "name": "Bachelor of Hotel Management",
+      "duration": "3 years",
+      "eligibility": "+2 with minimum 50%",
+      "seats": 60,
+      "amount": 294000,
+      "scholarship": { "threshold": 60, "amount": 30000, "kind": "merit" }
+    },
+    {
+      "code": "MHM",
+      "name": "Master of Hotel Management",
+      "duration": "2 years",
+      "eligibility": "Graduation with minimum 45%",
+      "seats": 30,
+      "amount": 164000,
+      "scholarship": { "threshold": 70, "amount": 30000, "kind": "merit" }
+    },
+    {
+      "code": "Diploma",
+      "name": "Diploma in Hotel Management",
+      "duration": "1 year",
+      "eligibility": "Can be pursued after 10th or +2",
+      "seats": 60,
+      "amount": 84000,
+      "scholarship": { "threshold": 60, "amount": 10000, "kind": "merit" }
+    },
+    {
+      "code": "PG Diploma",
+      "name": "PG in Hotel Management",
+      "duration": "1.5 years",
+      "eligibility": "Graduation",
+      "seats": 60,
+      "amount": 94000,
+      "scholarship": { "threshold": null, "amount": 10000, "kind": "general" }
+    }
+  ]
+}

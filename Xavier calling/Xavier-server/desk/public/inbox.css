@@ -1,0 +1,108 @@
+.x-stage { --gutter:clamp(12px,1.6vw,26px); background:#f4f6f9 }
+.x-stage .x-top { padding-inline:var(--gutter) }
+.x-stage .x-voice { width:auto; margin:14px var(--gutter) 0; border-radius:14px; box-shadow:none }
+.x-stage .x-main { padding:14px var(--gutter) }
+.inbox { --green:#087759; --edge:#dfe6ec; --quiet:#607085; font:14px/1.45 "Satoshi","Segoe UI",sans-serif; color:#17283c; background:white; border:1px solid var(--edge); border-radius:18px; overflow:hidden; box-shadow:0 6px 22px #16294507 }
+.inbox [hidden] { display:none!important }
+.inbox :is(button,a,select) { cursor:pointer }
+.inbox button { border:0; padding:0; background:none }
+.inbox :focus-visible { outline:2px solid #128964; outline-offset:-3px }
+.inbox svg { width:17px; height:17px; flex:none }
+.inbox h2 { font-size:18px; letter-spacing:-.4px; line-height:1.3 }
+.inbox small,.inbox time,.ib-directory footer { font-size:12px; color:var(--quiet); font-variant-numeric:tabular-nums }
+.inbox [data-state] { --tone:#526481; --tint:#edf1f6 }
+.inbox [data-state=""] { --tone:#394bbb; --tint:#edf0ff }
+.inbox [data-state="SENT"] { --tone:#067455; --tint:#dcf8ed }
+.inbox [data-state="QUEUED"] { --tone:#935500; --tint:#fff2d7 }
+.inbox [data-state="FAILED"] { --tone:#b32442; --tint:#ffeaed }
+.ib-tabs { display:flex; padding:0 14px; overflow:auto; border-bottom:1px solid var(--edge); scrollbar-width:thin }
+.ib-tabs a { flex:1; display:flex; align-items:center; justify-content:center; gap:9px; padding:16px 12px; white-space:nowrap; position:relative; font-weight:700; color:#506074 }
+.ib-tabs i,.ib-avatar,.ib-directory button[type=submit] { display:grid; place-items:center }
+.ib-tabs i { color:var(--tone) }
+.ib-tabs b { padding:2px 9px; border-radius:8px; color:var(--tone); background:var(--tint); font-size:14px }
+.ib-tabs a[aria-current],.ib-tabs a:hover { color:var(--green); background:linear-gradient(transparent,#effaf6) }
+.ib-tabs a[aria-current]::after { content:""; background:var(--green); position:absolute; inset:auto 6px 0; height:3px; border-radius:4px }
+.ib-workspace { display:grid; grid-template-columns:clamp(300px,32%,420px) minmax(0,1fr); height:max(440px,calc(100dvh - 240px)) }
+.ib-directory,.ib-chat { display:flex; flex-direction:column; min-width:0; min-height:0 }
+.ib-directory { border-right:1px solid var(--edge) }
+.inbox header,.ib-directory footer,.ib-line,.ib-actions,.ib-actions a { display:flex; align-items:center; gap:10px }
+.ib-directory header { justify-content:space-between; padding:19px 18px 14px }
+.ib-directory h2 span { color:var(--quiet); font-size:14px; margin-left:4px }
+.ib-directory header a,.ib-empty a { font-weight:700; font-size:13px; color:var(--green) }
+.ib-directory form { display:flex; margin:0 16px 14px; background:#f5f7fa; border-radius:10px; border:1px solid var(--edge) }
+.ib-directory form:focus-within { border-color:var(--green) }
+.ib-directory form input { border:0; background:none; flex:1; min-width:0; padding:10px 12px; font-size:13px; outline:none }
+.ib-directory form button { width:40px; display:grid; place-items:center; color:var(--green) }
+.ib-list,.ib-log { flex:1; overflow:auto; scrollbar-width:thin; scrollbar-color:#c3d3d4 transparent }
+.ib-list { border-top:1px solid var(--edge) }
+.ib-list .ib-contact { width:100%; display:flex; padding:16px; gap:12px; text-align:left; border-bottom:1px solid #edf0f4 }
+.ib-contact:hover { background:#f7f9fb }
+.ib-contact[aria-pressed=true] { background:#ebf8f3; box-shadow:inset 3px 0 var(--green) }
+.ib-avatar { width:40px; height:40px; flex:none; background:#dce7ff; color:#3755a4; border-radius:50%; font-weight:800 }
+.ib-contact[aria-pressed=true] .ib-avatar,.ib-chat .ib-avatar { background:#c7eddf; color:#075942 }
+.ib-info { flex:1; min-width:0 }
+.ib-line { justify-content:space-between }
+.ib-line strong,.ib-preview { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.ib-line strong { font-size:15px }
+.ib-line time { white-space:nowrap }
+.ib-preview { display:block; margin:6px 0 10px; font-size:13px; color:#4a5b70 }
+.ib-tag { display:inline-flex; align-items:center; gap:6px; background:var(--tint); color:var(--tone); font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px }
+.ib-tag::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+.ib-directory footer { padding:12px 16px; border-top:1px solid var(--edge) }
+.ib-directory footer span { margin-left:auto }
+.ib-directory footer :is(select,a) { border:1px solid var(--edge); padding:4px 6px; border-radius:6px; background:white }
+.ib-directory footer a { font-size:20px; line-height:1; padding-inline:10px }
+.ib-chat header { padding:17px 22px; border-bottom:1px solid var(--edge); flex-wrap:wrap }
+.ib-title { overflow-wrap:anywhere; flex:1; min-width:120px }
+.ib-actions { margin-left:auto }
+.ib-actions a { padding:9px 13px; border:1px solid var(--edge); border-radius:9px; font-size:13px; font-weight:700; gap:7px }
+.ib-actions .ib-open { background:var(--green); color:white; border-color:var(--green) }
+.ib-actions a:hover { box-shadow:0 0 0 3px #08775920 }
+.ib-log,.ib-empty { background:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0 / 26px 26px,radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 13px 13px / 26px 26px,#0b141a }
+.ib-log { padding:18px clamp(14px,3vw,36px) 28px; display:flex; flex-direction:column; gap:6px }
+.ib-day { margin:10px auto 8px; width:fit-content; padding:5px 13px; background:#182229; font-size:12px; font-weight:700; color:#8696a0; border-radius:9px; box-shadow:0 1px 2px rgba(0,0,0,.25) }
+.ib-log article.ib-msg { width:fit-content; min-width:110px; max-width:min(76%,560px); border-radius:11px; padding:8px 11px 6px; border:0; box-shadow:0 1px 2px rgba(0,0,0,.3); overflow-wrap:anywhere; color:#e9edef }
+.ib-log article.ib-msg.in { margin:0 auto 2px 0; background:#202c33; border-top-left-radius:2px }
+.ib-log article.ib-msg.out { margin:0 0 2px auto; background:#005c4b; border-top-right-radius:2px }
+.ib-log article.ib-msg.out[data-state="FAILED"] { background:#5a1d28 }
+.ib-log article.ib-msg.out[data-state="QUEUED"] { background:#3b3319 }
+.ib-log strong { color:#53bdeb; font-size:11.5px; font-weight:800; white-space:normal }
+.ib-log p { white-space:pre-wrap; line-height:1.48; margin:2px 0 3px; font-size:14px; color:#e9edef }
+.ib-log .ib-meta { display:flex; align-items:center; justify-content:flex-end; gap:5px; margin-top:2px }
+.ib-log time { display:inline-block; font-size:11px; color:rgba(233,237,239,.62); text-align:right }
+.ib-ticks { font-size:11px; font-weight:800; line-height:1 }
+.ib-ticks.sent { color:#53bdeb; letter-spacing:-2px; padding-right:2px }
+.ib-ticks.queued { color:#fbbf24 }
+.ib-ticks.failed { color:#fda4af }
+.ib-log .ib-error { display:block; color:#fda4af; font-size:11.5px; margin-top:3px }
+.ib-empty { display:grid; align-content:center; justify-items:center; gap:10px; color:#8696a0; text-align:center; padding:20px }
+.ib-empty svg { width:42px; height:42px; color:var(--green) }
+.ib-none { text-align:center; padding:24px; color:var(--quiet) }
+.ib-back { display:none }
+@media(max-width:1100px) {
+ .ib-tabs { padding:0 }
+ .ib-tabs a { padding:14px 9px; gap:6px }
+ .ib-tabs i { display:none }
+ .ib-chat header { padding:14px }
+}
+@media(max-width:760px) {
+ .ib-workspace { display:flex; height:max(460px,calc(100dvh - 285px)) }
+ .ib-directory,.ib-chat { width:100%; border:none }
+ .inbox:not(.reading) .ib-chat,.reading .ib-directory,.ib-empty { display:none }
+ .ib-back { display:block; font-size:22px; width:32px; height:40px }
+ .ib-actions { width:100%; gap:6px }
+ .ib-actions a { flex:1; justify-content:center; font-size:12px; padding:10px 4px }
+ .ib-actions svg { display:none }
+ .ib-log article { max-width:100%; padding:12px }
+ .ib-directory form input { font-size:16px }
+ .ib-tabs { flex-wrap:wrap }
+ .ib-tabs a { padding:10px 7px; font-size:12px }
+ .ib-tabs b { padding:1px 6px; font-size:12px }
+ .ib-none { padding-inline:12px }
+}
+@media(max-width:520px) {
+ .ib-tabs { display:grid; grid-template-columns:repeat(6,1fr) }
+ .ib-tabs a { grid-column:span 2; padding:10px 3px }
+ .ib-tabs a:nth-child(-n+2) { grid-column:span 3 }
+ .ib-tabs a[aria-current]::after { height:2px }
+}

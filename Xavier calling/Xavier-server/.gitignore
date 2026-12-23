@@ -1,0 +1,10 @@
+node_modules
+.tools/
+.next
+dist
+.env
+apps/web/.env
+data
+*.log
+.prisma
+.voice-logs
